@@ -11,6 +11,7 @@ software simulation. They are not measurements of Docker containers or real serv
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python -m simulation.validate     # simulator vs queueing theory
 python -m simulation.train        # dataset, MLP training, prediction error
 python -m simulation.experiment   # Round Robin vs Least Connections vs MLP
 python -m simulation.plots        # figures
@@ -24,6 +25,7 @@ It takes about a minute. Seeds are fixed, so the results are reproducible.
 |---|---|
 | `simulation/config.py` | all parameters, scenarios and seeds |
 | `simulation/simulator.py` | discrete-event simulation of balancer and servers |
+| `simulation/validate.py` | check of the simulator against queueing theory |
 | `simulation/policies.py` | routing algorithms |
 | `simulation/train.py` | dataset generation and MLP training |
 | `simulation/experiment.py` | comparison of the algorithms |
